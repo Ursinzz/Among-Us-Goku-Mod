@@ -1,0 +1,17 @@
+name: Build GokuMod
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+      - run: dotnet build GokuMod.csproj -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GokuMod-dll
+          path: bin/Release/net6.0/GokuMod.dll
